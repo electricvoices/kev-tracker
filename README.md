@@ -33,7 +33,7 @@ CISA feed -> feed.py > transform.py > db.py (Postgres) -> alert.py (Ntfy) || Gra
 | db.py | "UPSERT" & the "New Today" Query |
 | ingest.py | The daily job |
 | alert.py | Ntfy push |
-| reports.sql / reports.py | Analysis Queries |
+| sql/reports.sql / reports.py | Analysis Queries |
 | sql/schema.sql | Tables + read-only permission grant |
 
 ## Why
@@ -49,7 +49,7 @@ CISA feed -> feed.py > transform.py > db.py (Postgres) -> alert.py (Ntfy) || Gra
     ```bash
     psql -U <user> -c "CREATE DATABASE kev_tracker;"
     psql -U <user> -c "CREATE ROLE dashboard_reader LOGIN PASSWORD '<choose-one>';"
-    psql -U <user> -d kev_tracker -f schema.sql
+    psql -U <user> -d kev_tracker -f sql/schema.sql
     ```
 - **cp .env.example .env** and fill in the values needed
 - **pip install -r requirements.txt pytest**
