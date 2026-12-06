@@ -1,0 +1,5 @@
+cron.log
+.env
+__pycache__/
+.pytest_cache/
+kev.json
