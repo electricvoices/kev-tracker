@@ -38,3 +38,27 @@ SELECT cve_id,
 FROM kevs
 WHERE date_added >= CURRENT_DATE - INTERVAL '30 days'
 ORDER BY date_added DESC, cve_id ASC;
+
+-- Save the custom view
+CREATE OR REPLACE VIEW recent_kevs AS
+SELECT cve_id,
+    vendor,
+    product,
+    date_added,
+    due_date,
+    ransomware_known
+FROM kevs
+WHERE date_added >= CURRENT_DATE - INTERVAL '30 days';
+-- Count the new view's rows
+SELECT COUNT(*) FROM recent_kevs;
+-- Sorted
+SELECT * FROM recent_kevs
+ORDER BY date_added DESC, cve_id ASC LIMIT 3;
+-- Grant access to the query for read-only user
+GRANT SELECT ON recent_kevs TO dashboard_reader;
+-- Test that the custom view is applicable to read-only users
+SET ROLE dashboard_reader;
+SELECT * FROM recent_kevs;
+RESET ROLE;
+
+
