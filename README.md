@@ -34,7 +34,7 @@ CISA feed -> feed.py > transform.py > db.py (Postgres) -> alert.py (Ntfy) || Gra
 | ingest.py | The daily job |
 | alert.py | Ntfy push |
 | reports.sql / reports.py | Analysis Queries |
-| schema.sql | Tables + read-only permission grant |
+| sql/schema.sql | Tables + read-only permission grant |
 
 ## Why
 

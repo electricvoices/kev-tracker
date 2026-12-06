@@ -2,4 +2,4 @@
 kev.json
 __pycache__/
 .pytest_cache/
-test_*.py
+tests/

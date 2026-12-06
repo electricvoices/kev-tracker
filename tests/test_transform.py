@@ -40,7 +40,7 @@ def test_to_cwe_rows():
 def test_to_cwe_rows_empty_list():
     assert transform.to_cwe_rows({**RECORD, "cwes": []}) == []
 
-KEV_FILE = Path(__file__).parent / "kev.json"
+KEV_FILE = Path(__file__).parent.parent / "kev.json"
 
 @pytest.mark.skipif(not KEV_FILE.exists(), reason="kev.json not downloaded")
 def test_entire_json_converts_over():
